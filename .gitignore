@@ -1,0 +1,5 @@
+# Excel files
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
