@@ -1,0 +1,48 @@
+# Params and values for
+# Carrot rust fly, Chamaepsila rosae - in Degs Celsius (C)
+# Exported from PMFL database on 2026-02-09 for DDRP v3
+fullname <- "Carrot rust fly"
+# Hosts derived from Taxonomy -> HostPlant (English names)
+pestof <- "carrot"
+stgorder <- c("OP", "A", "E", "L", "P")
+owstage <- "OP"
+eggLDT <- 3
+eggUDT <- 30
+larvaeLDT <- 3
+larvaeUDT <- 30
+pupaeLDT <- 3
+pupaeUDT <- 30
+adultLDT <- 3
+adultUDT <- 30
+eggDD <- 106
+larvaeDD <- 511
+pupDD <- 333
+adultDD <- 259
+# AdultPreOvipositionDD = 101
+OWpupaeDD <- 326
+
+calctype <- "singleSine"
+larvaeEventDD <- 0
+larvaeEventLabel <- "Egg hatch → larval feeding starts"
+pupaeEventDD <- 326
+pupaeEventLabel <- "First adult emergence"
+adultEventDD <- 0
+adultEventLabel <- "Adult emergence / flight start"
+OWEventP <- 0
+OWEventLabel <- "Overwintered pupae (diapause)"
+
+# Climate suitability parameters
+coldstress_threshold <- -5
+coldstress_units_max1 <- 150
+coldstress_units_max2 <- 300
+heatstress_threshold <- 30
+heatstress_units_max1 <- 100
+heatstress_units_max2 <- 150
+
+# OW stage emergence parameters (DDRP v2/v3 only)
+distro_mean <- 331
+distro_var <- 49
+xdist1 <- 300
+xdist2 <- 360
+distro_shape <- "normal"
+# END
