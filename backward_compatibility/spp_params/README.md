@@ -1,6 +1,6 @@
 # Species Parameter Files (`spp_params`)
 
-This directory contains parameter files for pest species used in DDRP (Degree-Days Risk Prediction Platform) model backward compatibility.
+This directory contains parameter files for pest species used in DDRP (Degree-Days Risk Prediction Platform) model backward compatibility for the model of Brittany Barker <https://github.com/bbarker505/ddrp_v3>
 
 ## Purpose
 
