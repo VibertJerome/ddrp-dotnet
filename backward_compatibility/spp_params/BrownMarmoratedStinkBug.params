@@ -1,0 +1,50 @@
+# Params and values for
+# Brown Marmorated Stink Bug, Halyomorpha halys - in Degs Celsius (C)
+# Exported from PMFL database on 2026-02-09 for DDRP v3
+fullname <- "Brown Marmorated Stink Bug"
+# Hosts derived from Taxonomy -> HostPlant (English names)
+pestof <- "apple tree, common walnut, garden strawberry, peach & nectarine"
+stgorder <- c("OA", "E", "L", "P", "A")
+owstage <- "OA"
+photoperiod <- 13.5
+eggLDT <- 12.97
+eggUDT <- 34.1
+larvaeLDT <- 12.97
+larvaeUDT <- 34.1
+pupaeLDT <- 12.97
+pupaeUDT <- 34.1
+adultLDT <- 12.97
+adultUDT <- 34.1
+eggDD <- 66
+larvaeDD <- 489
+pupDD <- 212
+adultDD <- 1224
+# AdultPreOvipositionDD = 173
+OWadultDD <- 160.54
+
+calctype <- "singleSine"
+eggEventDD <- 227
+eggEventLabel <- "End of Egg Stage"
+larvaeEventDD <- 716
+larvaeEventLabel <- "End of Nymph Stage"
+adultEventDD <- 889
+adultEventLabel <- "End of Pre-Oviposition "
+OWEventP <- -0.006228977201943441
+OWEventLabel <- "Biofix reached (photoperiod)"
+
+# Climate suitability parameters
+coldstress_threshold <- 0
+coldstress_units_max1 <- 0
+coldstress_units_max2 <- 0
+heatstress_threshold <- 0
+heatstress_units_max1 <- 0
+heatstress_units_max2 <- 0
+# NOTE: missing climate stress configuration in DB.
+
+# OW stage emergence parameters (DDRP v2/v3 only)
+distro_mean <- 160.54
+distro_var <- 16.52
+xdist1 <- 110
+xdist2 <- 340
+distro_shape <- "normal"
+# END

@@ -1,0 +1,42 @@
+# Params and values for
+# Rosy apple aphid, Dysaphis plantaginea - in Degs Celsius (C)
+# Exported from PMFL database on 2026-02-09 for DDRP v3
+fullname <- "Rosy apple aphid"
+# Hosts derived from Taxonomy -> HostPlant (English names)
+pestof <- "apple tree"
+stgorder <- c("OE", "L", "A")
+owstage <- "OE"
+eggLDT <- 4.5
+eggUDT <- 30
+larvaeLDT <- 4.5
+larvaeUDT <- 30
+pupaeLDT <- 4.5
+pupaeUDT <- 30
+adultLDT <- 4.5
+adultUDT <- 30
+eggDD <- 133.2
+larvaeDD <- 126.1
+adultDD <- 429.4
+# AdultPreOvipositionDD = 15
+OWeggDD <- 125
+
+calctype <- "singleSine"
+OWEventP <- 1
+OWEventLabel <- "Onset of hatch (7%)"
+
+# Climate suitability parameters
+coldstress_threshold <- 0
+coldstress_units_max1 <- 0
+coldstress_units_max2 <- 0
+heatstress_threshold <- 0
+heatstress_units_max1 <- 0
+heatstress_units_max2 <- 0
+# NOTE: missing climate stress configuration in DB.
+
+# OW stage emergence parameters (DDRP v2/v3 only)
+distro_mean <- 143
+distro_var <- 149
+xdist1 <- 115
+xdist2 <- 170
+distro_shape <- "normal"
+# END

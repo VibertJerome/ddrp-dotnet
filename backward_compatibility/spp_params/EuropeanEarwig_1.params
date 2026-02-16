@@ -1,0 +1,48 @@
+# Params and values for
+# European earwig, Forficula auricularia - in Degs Celsius (C)
+# Exported from PMFL database on 2026-02-09 for DDRP v3
+fullname <- "European earwig"
+# Hosts derived from Taxonomy -> HostPlant (English names)
+pestof <- "apple tree, common walnut, peach & nectarine"
+stgorder <- c("OA", "E", "L", "P", "A")
+owstage <- "OA"
+eggLDT <- 6
+eggUDT <- 30
+larvaeLDT <- 6
+larvaeUDT <- 30
+pupaeLDT <- 6
+pupaeUDT <- 30
+adultLDT <- 6
+adultUDT <- 30
+eggDD <- 166
+larvaeDD <- 586
+pupDD <- 0
+adultDD <- 1000
+# AdultPreOvipositionDD = 200
+
+calctype <- "singleSine"
+eggEventDD <- 150
+eggEventLabel <- "egg deposition complete"
+larvaeEventDD <- 650
+larvaeEventLabel <- "N4 (canopy peak)"
+pupaeEventDD <- 875
+pupaeEventLabel <- "adult emergence"
+adultEventDD <- 1075
+adultEventLabel <- "first oviposition (autumn nest)"
+OWEventLabel <- "overwintered adult spring activity"
+
+# Climate suitability parameters
+coldstress_threshold <- 2
+coldstress_units_max1 <- 300
+coldstress_units_max2 <- 515
+heatstress_threshold <- 37
+heatstress_units_max1 <- 600
+heatstress_units_max2 <- 950
+
+# OW stage emergence parameters (DDRP v2/v3 only)
+distro_mean <- 25
+distro_var <- 200
+xdist1 <- 1
+xdist2 <- 60
+distro_shape <- "normal"
+# END

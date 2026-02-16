@@ -1,0 +1,41 @@
+# Params and values for
+# Plum fruit moth, Grapholita funebrana - in Degs Celsius (C)
+# Exported from PMFL database on 2026-02-09 for DDRP v3
+fullname <- "Plum fruit moth"
+# Hosts derived from Taxonomy -> HostPlant (English names)
+pestof <- "european plum"
+stgorder <- c("OA", "E", "L", "P", "A")
+owstage <- "OA"
+eggLDT <- 10
+eggUDT <- 30
+larvaeLDT <- 10
+larvaeUDT <- 30
+pupaeLDT <- 10
+pupaeUDT <- 30
+adultLDT <- 10
+adultUDT <- 30
+eggDD <- 75
+larvaeDD <- 175
+pupDD <- 146
+adultDD <- 277
+# AdultPreOvipositionDD = 35
+OWadultDD <- 80
+
+calctype <- "singleSine"
+eggEventDD <- 37.5
+eggEventLabel <- "Mid-development / ~50 % hatch"
+larvaeEventDD <- 87.5
+larvaeEventLabel <- "Mid-larval (≈ 50 % developed)"
+pupaeEventDD <- 80
+pupaeEventLabel <- "Mid-pupal (≈ 50 % developed)"
+OWEventP <- 0.375
+OWEventLabel <- "First male catch in traps"
+
+# Climate suitability parameters
+coldstress_threshold <- -10
+coldstress_units_max1 <- -300
+coldstress_units_max2 <- -400
+heatstress_threshold <- 30
+heatstress_units_max1 <- 200
+heatstress_units_max2 <- 300
+# END

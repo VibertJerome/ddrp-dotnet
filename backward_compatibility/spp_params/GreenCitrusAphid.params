@@ -1,0 +1,46 @@
+# Params and values for
+# Green citrus aphid, Aphis spiraecola - in Degs Celsius (C)
+# Exported from PMFL database on 2026-02-09 for DDRP v3
+fullname <- "Green citrus aphid"
+# Hosts derived from Taxonomy -> HostPlant (English names)
+pestof <- "apple tree, citrus trees, european plum, melon, pear tree, photinia, spiraea"
+stgorder <- c("OA", "L", "A")
+owstage <- "OA"
+eggLDT <- 7.2
+eggUDT <- 35
+larvaeLDT <- 7.2
+larvaeUDT <- 35
+pupaeLDT <- 7.2
+pupaeUDT <- 35
+adultLDT <- 7.2
+adultUDT <- 35
+eggDD <- 0
+larvaeDD <- 125
+pupDD <- 0
+adultDD <- 270
+OWadultDD <- 107.5
+
+calctype <- "singleSine"
+larvaeEventDD <- 136
+larvaeEventLabel <- "First immatures "
+adultEventDD <- 244
+adultEventLabel <- "1st generation adults"
+OWEventP <- 1.0046511627906978
+OWEventLabel <- "Appearance the 1st overwintering adults"
+
+# Climate suitability parameters
+coldstress_threshold <- 0
+coldstress_units_max1 <- 0
+coldstress_units_max2 <- 0
+heatstress_threshold <- 0
+heatstress_units_max1 <- 0
+heatstress_units_max2 <- 0
+# NOTE: missing climate stress configuration in DB.
+
+# OW stage emergence parameters (DDRP v2/v3 only)
+distro_mean <- 107.5
+distro_var <- 10
+xdist1 <- 80
+xdist2 <- 140
+distro_shape <- "SkewedNormal"
+# END

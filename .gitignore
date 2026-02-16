@@ -1,5 +1,62 @@
+# VS 
+.vs/
+
 # Excel files
 *.xls
 *.xlsx
 *.xlsm
 *.xlsb
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+bin/
+obj/
+[Bb]uild/
+[Ll]og/
+
+# NuGet
+*.nupkg
+# The packages folder can be ignored because of PackageReference
+**/packages/*
+!**/packages/build/
+!**/packages/repositories.config
+
+# Visual Studio Code
+.vscode/
+.history/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# Rider
+.idea/
+*.sln.iml
+
+# Test results
+TestResults/
+
+# Local environment
+.env
+.env.*
+
+# Python cache (if any Python scripts)
+__pycache__/
+*.pyc
+
+# Dotnet script temp
+*.dbmdl
+
+# Ignore temp DDRP output and data (optional, comment out if you want to keep these in git)
+# /POC/Output/
+# /POC/Data/
