@@ -1,0 +1,20 @@
+<Solution>
+    <Folder Name="/DDRPEngine/">
+        <Project Path="DDRPEngine\Ddrp_Dotnet.Engine.csproj" />
+    </Folder>
+    <Folder Name="/Database/" />
+    <Folder Name="/Database/EF/">
+        <Project Path="Database\EF\Ddrp_Dotnet.EF.csproj" />
+    </Folder>
+    <Folder Name="/Other/">
+        <File Path=".github/copilot-instructions.md" />
+        <File Path="Directory.Packages.props" />
+    </Folder>
+    <Folder Name="/WebAPI/">
+        <Project Path="WebAPI\Ddrp_Dotnet.WebApi.csproj" />
+    </Folder>
+    <Folder Name="/Tests/" />
+    <Folder Name="/Tests/TUnitTests/">
+        <Project Path="Tests\TUnitTests\Ddrp_Dotnet.TUnitTests.csproj" />
+    </Folder>
+</Solution>
