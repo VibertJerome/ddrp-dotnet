@@ -7,7 +7,7 @@ Ceci est un clone et une réécriture en C# du modèle **Degree-Day Risk and Pes
 
 ---
 
-## Différence importante par rapport à DDRP v3 d'origine
+## Différence importante par rapport à DDRP v3 d'origine 
 
 > **Note :**
 > Dans cette implémentation C#, la progression des générations et des stades de vie, ainsi que l'accumulation des degrés-jours, sont calculées indépendamment pour chaque cohorte. Pour rester compatible avec DDRP v3 (qui publie des résultats basés sur la cohorte "centrale" ou "première"), vous pouvez obtenir des résultats équivalents en récupérant les données de la **première cohorte**.
