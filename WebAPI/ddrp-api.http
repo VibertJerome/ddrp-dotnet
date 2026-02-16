@@ -1,0 +1,269 @@
+@baseUrl = https://localhost:54615
+@contentType = application/json
+
+### ==============================================
+### DDRP Simulation
+### ==============================================
+
+### Run DDRP Simulation
+POST {{baseUrl}}/api/simulations/run
+Content-Type: {{contentType}}
+
+{
+  "engineConfigurationId": 1,
+  "latitude": 48.8566,
+  "longitude": 2.3522,
+  "cultureUI": "en-US",
+  "weather": [
+    {
+      "date": "2024-01-01T00:00:00Z",
+      "temperatureMinimale": 5.0,
+      "temperatureMaximale": 15.0,
+      "temperatureMoyenne": 10.0,
+      "precipitations": 2.5
+    },
+    {
+      "date": "2024-01-02T00:00:00Z",
+      "temperatureMinimale": 6.0,
+      "temperatureMaximale": 16.0,
+      "temperatureMoyenne": 11.0,
+      "precipitations": 1.2
+    },
+    {
+      "date": "2024-01-03T00:00:00Z",
+      "temperatureMinimale": 7.0,
+      "temperatureMaximale": 17.0,
+      "temperatureMoyenne": 12.0,
+      "precipitations": 0.0
+    }
+  ]
+}
+
+### ==============================================
+### Engine Configurations CRUD
+### ==============================================
+
+### List all Engine Configurations
+GET {{baseUrl}}/api/engine-configurations/
+
+###
+
+### Get one Engine Configuration
+GET {{baseUrl}}/api/engine-configurations/34
+
+###
+
+### Create Engine Configuration
+POST {{baseUrl}}/api/engine-configurations/
+Content-Type: {{contentType}}
+
+{
+  "id": 0,
+  "latinName": "Anoplophora glabripennis",
+  "commonName": "Asian Longhorned Beetle"
+}
+
+###
+
+### Update Engine Configuration
+PUT {{baseUrl}}/api/engine-configurations/1
+Content-Type: {{contentType}}
+
+{
+  "id": 1,
+  "latinName": "Anoplophora glabripennis",
+  "commonName": "Asian Longhorned Beetle - Updated"
+}
+
+###
+
+### Delete Engine Configuration
+DELETE {{baseUrl}}/api/engine-configurations/1
+
+### ==============================================
+### DDRP Configurations CRUD
+### ==============================================
+
+### List all DDRP Configurations
+GET {{baseUrl}}/api/ddrp-configurations/
+
+###
+
+### Get one DDRP Configuration
+GET {{baseUrl}}/api/ddrp-configurations/14
+
+###
+
+### Create DDRP Configuration
+POST {{baseUrl}}/api/ddrp-configurations/
+Content-Type: {{contentType}}
+
+{
+  "id": 0,
+  "engineConfigurationId": 1,
+  "startDate": "01-01",
+  "lowerDevelopmentThreshold": 10.0,
+  "upperDevelopmentThreshold": 35.0,
+  "overwinteringStage": 0,
+  "overwinteringAdultDD": 100.0,
+  "eggDD": 50.0,
+  "larvaeDD": 200.0,
+  "pupaeDD": 100.0,
+  "adultDD": 50.0
+}
+
+###
+
+### Update DDRP Configuration
+PUT {{baseUrl}}/api/ddrp-configurations/1
+Content-Type: {{contentType}}
+
+{
+  "id": 1,
+  "engineConfigurationId": 1,
+  "startDate": "01-01",
+  "lowerDevelopmentThreshold": 10.0,
+  "upperDevelopmentThreshold": 35.0,
+  "overwinteringStage": 0,
+  "overwinteringAdultDD": 120.0,
+  "eggDD": 60.0,
+  "larvaeDD": 220.0,
+  "pupaeDD": 110.0,
+  "adultDD": 60.0
+}
+
+###
+
+### Delete DDRP Configuration
+DELETE {{baseUrl}}/api/ddrp-configurations/1
+
+### ==============================================
+### Climate Suitability Configurations CRUD
+### ==============================================
+
+### List all Climate Suitability Configurations
+GET {{baseUrl}}/api/climate-suitability-configurations/
+
+###
+
+### Get one Climate Suitability Configuration
+GET {{baseUrl}}/api/climate-suitability-configurations/13
+
+###
+
+### Create Climate Suitability Configuration
+POST {{baseUrl}}/api/climate-suitability-configurations/
+Content-Type: {{contentType}}
+
+{
+  "id": 0,
+  "engineConfigurationId": 1,
+  "minTemperature": -10.0,
+  "maxTemperature": 40.0
+}
+
+###
+
+### Update Climate Suitability Configuration
+PUT {{baseUrl}}/api/climate-suitability-configurations/1
+Content-Type: {{contentType}}
+
+{
+  "id": 1,
+  "engineConfigurationId": 1,
+  "minTemperature": -15.0,
+  "maxTemperature": 45.0
+}
+
+###
+
+### Delete Climate Suitability Configuration
+DELETE {{baseUrl}}/api/climate-suitability-configurations/1
+
+### ==============================================
+### Pest Events CRUD
+### ==============================================
+
+### List all Pest Events
+GET {{baseUrl}}/api/pest-events/
+
+###
+
+### Get one Pest Event
+GET {{baseUrl}}/api/pest-events/181
+
+###
+
+### Create Pest Event
+POST {{baseUrl}}/api/pest-events/
+Content-Type: {{contentType}}
+
+{
+  "id": 0,
+  "engineConfigurationId": 1,
+  "eventName": "First Adult Emergence",
+  "degreeDayThreshold": 500.0
+}
+
+###
+
+### Update Pest Event
+PUT {{baseUrl}}/api/pest-events/1
+Content-Type: {{contentType}}
+
+{
+  "id": 1,
+  "engineConfigurationId": 1,
+  "eventName": "First Adult Emergence - Updated",
+  "degreeDayThreshold": 550.0
+}
+
+###
+
+### Delete Pest Event
+DELETE {{baseUrl}}/api/pest-events/1
+
+### ==============================================
+### Stage Orders CRUD
+### ==============================================
+
+### List all Stage Orders
+GET {{baseUrl}}/api/stage-orders/
+
+###
+
+### Get one Stage Order
+GET {{baseUrl}}/api/stage-orders/61
+
+###
+
+### Create Stage Order
+POST {{baseUrl}}/api/stage-orders/
+Content-Type: {{contentType}}
+
+{
+  "id": 0,
+  "ddrpConfigurationId": 1,
+  "stageName": 0,
+  "orderIndex": 1
+}
+
+###
+
+### Update Stage Order
+PUT {{baseUrl}}/api/stage-orders/1
+Content-Type: {{contentType}}
+
+{
+  "id": 1,
+  "ddrpConfigurationId": 1,
+  "stageName": 0,
+  "orderIndex": 2
+}
+
+###
+
+### Delete Stage Order
+DELETE {{baseUrl}}/api/stage-orders/1
+
+###

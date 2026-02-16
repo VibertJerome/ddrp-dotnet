@@ -24,8 +24,8 @@ Each `.params` file provides the biological and climatic parameters required to 
 ## Usage
 
 - These files are used by DDRP for backward compatibility and validation.
-- To add a new species, export the parameters from the PMFL database or follow the format of existing files.
-- Do not edit these files unless you are updating species parameters for scientific reasons.
+- They have not been tested with the current Cran R DDRP model.
+- These are given "as they are" and should be checked for consistency before use in new analyses.
 
 ## File List
 
