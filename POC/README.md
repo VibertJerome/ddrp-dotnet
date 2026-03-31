@@ -97,7 +97,9 @@ This file contains the daily SAFRAN climate data including temperature records.
 
 ### 3. Country Boundary Files
 
-**Files**: `fr.json`, `ch.json`
+Boundaries are required to generate Voronoi diagrams and limit the analysis to the country of interest. You can obtain GeoJSON boundary files from sites like: <https://geojson-maps.kyd.au/>
+
+**Files**: `fr.json`, `ch.json`, `be.json`
 
 Place the GeoJSON country boundary files for your region in the same data directory (`%TEMP%\DDRP\Data\`):
 

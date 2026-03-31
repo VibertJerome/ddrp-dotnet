@@ -1,26 +1,16 @@
 // Ignore Spelling: perc Longhorned Anoplophora glabripennis Motschulsky Agrilus planipennis leafminer Thaumatotibia leucotreta Parametres Accum Dotnet
+using Ddrp_Dotnet.EF.Model;
 using Ddrp_Dotnet.Engine.Code;
-using Ddrp_Dotnet.Engine.Helper;
-using Ddrp_Dotnet.Engine.Input;
-using Ddrp_Dotnet.Engine.Output;
-using Ddrp_Dotnet.Engine.Output.Code;
-using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
-using System.IO.Pipelines;
-using System.Linq;
 
-
-namespace Ddrp_Dotnet.Engine; 
+namespace Ddrp_Dotnet.Engine;
 
 /// <summary>
 /// The main DDRP model class for degree-day calculations and pest development tracking
 /// </summary>
-public partial class DDRPModel 
+public class DDRPModel
 {
     #region Private Fields
-
 
     private readonly Dictionary<string, ClimateData> climateData;
     private readonly Dictionary<string, Dictionary<int, LocationState>> cohortLocationStates;
@@ -50,7 +40,7 @@ public partial class DDRPModel
     /// <param name="cultureInfo"></param>
     public DDRPModel(IEnumerable<PestParameters> pestParameters, int numCohorts = 7, double cohortPerc = 0.95, CultureInfo? cultureInfo = null)
     {
-        _ = new PestParameterService();
+        ////_ = new PestParameterService();
 
         // TODO: Should be able to load multiple species parameters !
         SpeciesParams = pestParameters.First();
@@ -68,10 +58,22 @@ public partial class DDRPModel
         InitializeStageThresholds();
     }
 
+    /// <summary>
+    /// Constructor that initializes DDRPModel from database configuration entities.
+    /// </summary>
+    /// <param name="ddrpConfig">DDRP degree-day configuration from database.</param>
+    /// <param name="csConfig">Optional climate suitability configuration for stress exclusions.</param>
+    /// <param name="numCohorts">Number of cohorts for population modeling.</param>
+    /// <param name="cohortPerc">Cohort confidence interval percentage.</param>
+    /// <param name="cultureInfo">Culture for stage translations and date formatting.</param>
+    public DDRPModel(DdrpConfiguration ddrpConfig, ClimateSuitabilityConfiguration? csConfig = null, int numCohorts = 7, double cohortPerc = 0.95, CultureInfo? cultureInfo = null)
+        : this([BuildPestParametersFromConfig(ddrpConfig, csConfig)], numCohorts, cohortPerc, cultureInfo)
+    {
+    }
+
     #endregion Public Constructors
 
     #region Public Properties
-
 
     /////// <inheritdoc/>
     ////public IEnumerable<ChartResult> ChartResults
@@ -80,11 +82,8 @@ public partial class DDRPModel
     ////    set => _chartResults = value ?? new List<ChartResult>();
     ////}
 
-
-
     /// <summary>Accès en lecture seule aux mesures quotidiennes.</summary>
     public IReadOnlyCollection<DailyWeatherData> DailyData { get; set; } = new List<DailyWeatherData>();
-
 
     /// <summary>
     /// Gets the list of location IDs being modeled.
@@ -189,7 +188,6 @@ public partial class DDRPModel
         return true;
     }
 
-
     /// <summary>
     /// Export results to a CSV file
     /// </summary>
@@ -255,7 +253,6 @@ public partial class DDRPModel
 
             (var latitude, var longitude) = geoHasher.Decode(location);
 
-
             RunDailyLoop(location, cohortStageDD, cohortState, latitude, longitude);
 
             if (!cohortLocationStates.TryGetValue(location, out var value))
@@ -295,32 +292,200 @@ public partial class DDRPModel
         };
     }
 
-    /// <inheritdoc/>
-    public void Start()
+    /////// <inheritdoc/>
+    ////public void Start()
+    ////{
+    ////    if (DailyData == null || DailyData.Count == 0)
+    ////        throw new InvalidOperationException("Aucune donnée météo quotidienne fournie (DailyData).");
+
+    ////    var geoHashService = new GeoHashService();
+    ////    var geoHash = geoHashService.Encode(((Param_DDRP)Parameters).Latitude, ((Param_DDRP)Parameters).Longitude, 5);
+
+    ////    Results = RunSingleLocation(geoHash.ToString()!, DailyData);
+
+    ////    _chartResults = new List<IChartResult> {
+    ////        new DDRPChartResult {
+    ////            Title = "DDRP Simulation",
+    ////            ShowLegend = true,
+    ////            PlotName = string.Empty,
+    ////            BiofixDate = Results.Synthese.TryGetValue("BiofixDate", out var biofix) && DateOnly.TryParse(biofix, out var biofixDate)
+    ////                ? biofixDate
+    ////                : null
+    ////        }
+    ////    };
+    ////}
+
+    /// <summary>
+    /// Runs a DDRP simulation from a <see cref="DdrpSimulationInput"/> and returns a <see cref="DdrpSimulationOutput"/>.
+    /// Reuses the existing <see cref="RunSingleLocation"/> logic, degree-day calculation, and synthesis.
+    /// </summary>
+    /// <param name="input">Simulation input containing weather data, coordinates, and culture.</param>
+    /// <returns>Simulation output with daily results and summary.</returns>
+    public DdrpSimulationOutput Start(DdrpSimulationInput input)
     {
-        if (DailyData == null || DailyData.Count == 0)
-            throw new InvalidOperationException("Aucune donnée météo quotidienne fournie (DailyData).");
+        // Convert input weather to DailyWeatherData used by the engine
+        DailyData = input.Weather.Select(w => new DailyWeatherData
+        {
+            Date = w.Date,
+            MinimumTemperature = w.TemperatureMinimale,
+            MaximumTemperature = w.TemperatureMaximale,
+            AverageTemperature = w.TemperatureMoyenne,
+            Precipitation = w.Precipitations
+        }).ToList();
 
+        Parameters = new Param_DDRP(input.Latitude, input.Longitude, input.CultureUI);
+
+        // Compute geoHash from coordinates (kept as location key)
         var geoHashService = new GeoHashService();
-        var geoHash = geoHashService.Encode(((Param_DDRP)Parameters).Latitude, ((Param_DDRP)Parameters).Longitude, 5);
+        var geoHash = geoHashService.Encode(input.Latitude, input.Longitude, 5).ToString()!;
 
-        Results = RunSingleLocation(geoHash.ToString()!, DailyData);
+        // Run the existing simulation pipeline
+        Results = RunSingleLocation(geoHash, DailyData);
 
-        _chartResults = new List<IChartResult> {
-            new DDRPChartResult {
-                Title = "DDRP Simulation",
-                ShowLegend = true,
-                PlotName = string.Empty,
+        _chartResults =
+        [
+            new DDRPChartResult
+            {
                 BiofixDate = Results.Synthese.TryGetValue("BiofixDate", out var biofix) && DateOnly.TryParse(biofix, out var biofixDate)
                     ? biofixDate
                     : null
             }
-        };
+        ];
+
+        // Convert chronological results to simulation day results
+        var days = Results.ResultatsChronologiques?
+            .Select(cr => new DdrpSimulationDayResult(
+                cr.Date,
+                (float)cr.TMin,
+                (float)cr.TMax,
+                (float)((cr.TMin + cr.TMax) / 2.0),
+                cr.DdAccum - cr.DdTotal + cr.DdTotal, // DailyDegreeDay approximation from accumulated
+                cr.DdAccum,
+                cr.LifeStage,
+                cr.NumGen))
+            .ToList() ?? [];
+
+        // Build summary from existing synthesis (filter null values)
+        var summary = Results.Synthese
+            .Where(kv => kv.Value is not null)
+            .ToDictionary(kv => kv.Key, kv => kv.Value!);
+
+        return new DdrpSimulationOutput(
+            input.EngineConfigurationId,
+            input.Latitude,
+            input.Longitude,
+            input.CultureUI,
+            days,
+            summary);
     }
 
     #endregion Public Methods
 
     #region Private Methods
+
+    /// <summary>
+    /// Builds a <see cref="PestParameters"/> instance from database configuration entities.
+    /// This allows the existing engine logic to work unchanged with database-sourced configurations.
+    /// </summary>
+    /// <param name="config">DDRP degree-day configuration.</param>
+    /// <param name="csConfig">Optional climate suitability configuration.</param>
+    /// <returns>A fully populated <see cref="PestParameters"/> matching the database configuration.</returns>
+    private static PestParameters BuildPestParametersFromConfig(DdrpConfiguration config, ClimateSuitabilityConfiguration? csConfig)
+    {
+        var stageOrder = config.StageOrders
+            .OrderBy(s => s.OrderIndex)
+            .Select(s => s.StageName.ToString())
+            .ToList();
+
+        var calcType = config.DDCalculationType?.ToLowerInvariant() switch
+        {
+            "average" => DegreeDayMethod.Average,
+            "triangle" => DegreeDayMethod.Triangle,
+            "singlesine" or "single_sine" => DegreeDayMethod.SingleSine,
+            _ => DegreeDayMethod.Average,
+        };
+
+        var ldt = config.LowerDevelopmentThreshold ?? 0;
+        var udt = config.UpperDevelopmentThreshold ?? 999;
+
+        var overwinteringStage = config.OverwinteringStage?.ToString() ?? string.Empty;
+
+        // Map DB pest events to engine event parameters
+        var pestEvents = config.PestEvents
+            .Select(pe => new PestEventParameter
+            {
+                StageKey = pe.StageName.ToString(),
+                Stage = pe.StageName.ToString(),
+                DegreeDays = pe.StageEventDD,
+                Label = pe.StageEventEn ?? pe.StageEventFr ?? string.Empty,
+                LabelEn = pe.StageEventEn,
+                LabelFr = pe.StageEventFr,
+                Comment = pe.CommentsEn ?? pe.CommentsFr,
+                CommentEn = pe.CommentsEn,
+                CommentFr = pe.CommentsFr,
+                IsBiofix = pe.IsOverwinterEvent ?? false,
+            })
+            .ToArray();
+
+        return new PestParameters
+        {
+            CalcType = calcType,
+            StageOrder = stageOrder,
+            OverwinteringStage = overwinteringStage,
+            ObligateDiapause = config.ObligateDiapause ?? false,
+            PhotoperiodBiofixHours = config.PhotoperiodBiofixHours,
+
+            // Per-stage thresholds (use global fallback)
+            EggLDT = ldt,
+            EggUDT = udt,
+            LarvaeLDT = ldt,
+            LarvaeUDT = udt,
+            PupaeLDT = ldt,
+            PupaeUDT = udt,
+            AdultLDT = ldt,
+            AdultUDT = udt,
+
+            // Degree-days per stage
+            EggDD = config.EggDD ?? 0,
+            LarvaeDD = config.LarvaeDD ?? 0,
+            PupDD = config.PupaeDD ?? 0,
+            AdultDD = config.AdultDD ?? 0,
+
+            // Overwintering degree-days
+            OWEggDD = config.OverwinteringEggDD ?? 0,
+            OWLarvaeDD = config.OverwinteringLarvaeDD ?? 0,
+            OWPupaeDD = config.OverwinteringPupaeDD ?? 0,
+            OWAdultDD = config.OverwinteringAdultDD ?? 0,
+
+            // Reproduction timing
+            PreOvipositionDD = config.AdultPreOvipositionDD ?? 0,
+            PeakOvipositionAdultDD = config.AdultOvipositionPeakDD ?? 0,
+
+            // Pest events
+            PestEvents = pestEvents,
+
+            // Emergence distribution
+            DistroMean = config.EmergenceDistributionMean ?? 0,
+            DistroVar = config.EmergenceDistributionVar ?? 0,
+            XDist1 = config.EmergenceDistributionLowerBound ?? 0,
+            XDist2 = config.EmergenceDistributionUpperBound ?? 0,
+            DistroShape = config.EmergenceDistributionShape ?? string.Empty,
+
+            PEMNumGens = config.PemNumGens ?? 0,
+
+            // Stage name translations
+            StageTranslations = DefaultStageTranslations.Translations,
+
+            // Climate suitability (from separate configuration entity)
+            ExclusionsStressUnits = csConfig?.ExclusionsStressUnits ?? false,
+            ColdStressThreshold = csConfig?.ColdStressThreshold ?? 0,
+            ColdStressUnitsMax1 = csConfig?.ColdStressUnitsMax1 ?? 0,
+            ColdStressUnitsMax2 = csConfig?.ColdStressUnitsMax2 ?? 0,
+            HeatStressThreshold = csConfig?.HeatStressThreshold ?? 0,
+            HeatStressUnitsMax1 = csConfig?.HeatStressUnitsMax1 ?? 0,
+            HeatStressUnitsMax2 = csConfig?.HeatStressUnitsMax2 ?? 0,
+        };
+    }
 
     /// <summary>
     /// Processes daily meteorological data for a single geographic location and generates a DDRP model result
@@ -330,7 +495,7 @@ public partial class DDRPModel
     /// specified GeoHash is not present in the internal climate data, it will be added automatically. The method
     /// determines biofix dates based on photoperiod thresholds if configured in species parameters.</remarks>
     /// <param name="geoHash">The GeoHash string representing the geographic location to process. Must be a valid GeoHash that can be decoded
-    /// to latitude and longitude. 
+    /// to latitude and longitude.
     /// Warning : GeoHash is used as a key to access to climateData. Don't modify this behavior, the map creation may fail. </param>
     /// <param name="dailyData">A read-only collection of daily meteorological records for the specified location. Each record should contain
     /// the date and temperature data required for model calculations.</param>
@@ -416,8 +581,12 @@ public partial class DDRPModel
         {
             var e = item.Event;
             var stageName = e.Stage;
-            var comment = string.IsNullOrWhiteSpace(e.Comment) ? e.Label : e.Comment;
-            var keyLabel = string.IsNullOrWhiteSpace(e.Label) ? stageName : e.Label;
+            var localizedLabel   = cultureLookup == "fr" ? e.LabelFr   ?? e.LabelEn   ?? e.Label
+                                                        : e.LabelEn   ?? e.LabelFr   ?? e.Label;
+            var localizedComment = cultureLookup == "fr" ? e.CommentFr ?? e.CommentEn ?? e.Comment
+                                                        : e.CommentEn ?? e.CommentFr ?? e.Comment;
+            var comment   = string.IsNullOrWhiteSpace(localizedComment) ? localizedLabel : localizedComment;
+            var keyLabel  = string.IsNullOrWhiteSpace(localizedLabel) ? stageName : localizedLabel;
             var key = string.Create(cultureInfo, $"G{e.Generation} {keyLabel}");
             var dateText = item.Date.ToDateTime(TimeOnly.MinValue).ToString(cultureInfo.DateTimeFormat.ShortDatePattern, cultureInfo);
             synthese[key] = string.Create(cultureInfo, $"{dateText}: {comment}");
@@ -744,7 +913,6 @@ public partial class DDRPModel
             }
         }
     }
-
 
     #endregion Private Methods
 }

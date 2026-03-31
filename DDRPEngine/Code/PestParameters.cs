@@ -105,9 +105,18 @@ public class PestEventParameter
     public string StageKey { get; set; } = string.Empty;
     public string Stage { get; set; } = string.Empty;
     public double DegreeDays { get; set; }
+    /// <summary>English event label (fallback).</summary>
     public string Label { get; set; } = string.Empty;
+    /// <summary>English event label.</summary>
+    public string? LabelEn { get; set; }
+    /// <summary>French event label.</summary>
+    public string? LabelFr { get; set; }
     public bool IsBiofix { get; set; }
     public string? Comment { get; set; }
+    /// <summary>English comment.</summary>
+    public string? CommentEn { get; set; }
+    /// <summary>French comment.</summary>
+    public string? CommentFr { get; set; }
 
     /// <summary>
     /// Génère un code de hachage unique basé sur les propriétés du paramètre d'événement.

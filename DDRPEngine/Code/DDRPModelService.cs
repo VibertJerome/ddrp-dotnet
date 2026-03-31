@@ -2,7 +2,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using Ddrp_Dotnet.EF.Model;
 using Ddrp_Dotnet.Engine;
 
 namespace Ddrp_Dotnet.Engine.Code;
@@ -63,7 +65,7 @@ public class DDRPModelService
     /// <param name="numberOfCohorts"></param>
     /// <param name="cohortPerc"></param>
     /// <returns></returns>
-    public static DDRPModel InitializeAndRunDDRPModel (IEnumerable<PestParameters> pests, Dictionary<string, List<DataRecord>> groupedSafranData,  int numberOfCohorts = 7, double cohortPerc = 0.95)
+    public static DDRPModel InitializeAndRunDDRPModel(IEnumerable<PestParameters> pests, Dictionary<string, List<DataRecord>> groupedSafranData, int numberOfCohorts = 7, double cohortPerc = 0.95)
     {
         #region Initialization
         var distro_xi = 1.5; // Skewness parameter for skewed normal
@@ -118,6 +120,33 @@ public class DDRPModelService
         }
 
         return model;
+    }
+
+    /// <summary>
+    /// Builds and runs a DDRP simulation from database configuration entities.
+    /// Constructs the <see cref="DDRPModel"/> from the provided configurations and delegates execution
+    /// to the instance-level <see cref="DDRPModel.Start(DdrpSimulationInput)"/> method.
+    /// Placed here rather than on <see cref="DDRPModel"/> to avoid the awkward pattern of a class
+    /// instantiating itself from a static method, and to keep <see cref="DDRPModel"/> free of
+    /// WebAPI contract types (<see cref="DdrpSimulationInput"/>, <see cref="DdrpSimulationOutput"/>).
+    /// </summary>
+    /// <param name="input">Simulation input with weather, coordinates, and culture.</param>
+    /// <param name="engineConfiguration">Engine configuration (used for climate suitability).</param>
+    /// <param name="ddrpConfiguration">DDRP degree-day configuration.</param>
+    /// <returns>Simulation output with daily results and summary.</returns>
+    public static DdrpSimulationOutput RunSimulation(DdrpSimulationInput input, EngineConfiguration engineConfiguration, DdrpConfiguration ddrpConfiguration)
+    {
+        var csConfig = engineConfiguration.ClimateSuitabilityConfigurations
+            .OrderBy(c => c.Order ?? int.MaxValue)
+            .ThenBy(c => c.Id)
+            .FirstOrDefault();
+
+        var culture = !string.IsNullOrWhiteSpace(input.CultureUI)
+            ? CultureInfo.GetCultureInfo(input.CultureUI)
+            : null;
+
+        var model = new DDRPModel(ddrpConfiguration, csConfig, cultureInfo: culture);
+        return model.Start(input);
     }
 
     #endregion Public Methods

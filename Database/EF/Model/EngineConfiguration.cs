@@ -15,6 +15,9 @@ public class EngineConfiguration
     /// </summary>
     public string LatinName { get; set; } = string.Empty;
 
+
+    public int ModelId { get; set; }
+
     /// <summary>
     /// Short species code.
     /// </summary>

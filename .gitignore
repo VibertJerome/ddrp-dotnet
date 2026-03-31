@@ -1,6 +1,9 @@
 # VS 
 .vs/
 
+# Publish files
+*.pubxml
+
 # Excel files
 *.xls
 *.xlsx
