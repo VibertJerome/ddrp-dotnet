@@ -470,9 +470,9 @@ public class MapGenerationService
 		{
 			// Faster : Precompute GeoHash for each Voronoi cell's centroid
 			// The precision of the GeoHash determines the size of the grouped regions:
-			// - Precision 4: ~20 km Ã— 20 km, will be used for Meteo-France SAFRAN (~8 km x 8 km)
-			// - Precision 5: ~5 km Ã— 5 km
-			// - Precision 6: ~1.2 km Ã— 0.6 km
+			// - Precision 4: ~20 km × 20 km, will be used for Meteo-France SAFRAN (~8 km x 8 km)
+			// - Precision 5: ~5 km × 5 km
+			// - Precision 6: ~1.2 km × 0.6 km
 			var resultValues = results.Values.ToArray();
 			for (var i = 0; i < pointGeometries.Length; i++)
 			{

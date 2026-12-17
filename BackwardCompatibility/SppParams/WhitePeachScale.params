@@ -1,0 +1,61 @@
+# Params and values for
+# White peach scale, Pseudaulacaspis pentagona - in Degs Celsius (C)
+# Exported from PMFL database on 2026-02-09 for DDRP v3
+fullname <- "White peach scale"
+# Hosts derived from Taxonomy -> HostPlant (English names)
+pestof <- "european plum"
+stgorder <- c("OA", "E", "L", "A")
+owstage <- "OA"
+eggLDT <- 10.75
+eggUDT <- 31
+larvaeLDT <- 10.75
+larvaeUDT <- 31
+pupaeLDT <- 10.75
+pupaeUDT <- 31
+adultLDT <- 10.75
+adultUDT <- 31
+# Recalibrated on 2026-12-08 (DD above 10.75 C from 1 January):
+# OWadultDD = start of oviposition of the overwintered females (Takeda 2004), eggDD = start of oviposition to
+# 50 % hatch (Takeda 2004), larvaeDD = 1st instar 141 (Zhuang et al. 2016) + 2nd instar 218 (Erkilic & Uygun 1997),
+# adultDD = pre-oviposition (Erkilic & Uygun 1997). pupDD is required by ddrp_v3 but unused (no pupal stage).
+eggDD <- 133
+larvaeDD <- 359
+pupDD <- 0
+adultDD <- 175
+OWadultDD <- 140
+
+calctype <- "singleSine"
+# Pest events (DDRP configuration 27): DD since the start of the stage; OWEventP is a fraction of the OW stage
+# (1 = end of the overwintering stage of each cohort = start of oviposition of the overwintered females).
+# ddrp_v3 takes one event per stage: for the larval stage the molt of the 1st instar is exported; DDRP also dates
+# "Adult emergence" (larvae, 359 DD). There is no pupal stage: pupaeEventDD is a placeholder, required by ddrp_v3
+# to turn the Pest Event Maps on.
+# See Docs/ModelAnalyses/Recalibration/Pseudaulacaspis_pentagona.md.
+PEMnumgens <- 3
+eggEventDD <- 133
+eggEventLabel <- "50 % egg hatch / crawler emergence"
+larvaeEventDD <- 141
+larvaeEventLabel <- "1st instar molt to 2nd instar"
+pupaeEventDD <- 0
+pupaeEventLabel <- "not used (no pupal stage)"
+adultEventDD <- 175
+adultEventLabel <- "Start of oviposition"
+OWEventP <- 1
+OWEventLabel <- "Start of oviposition"
+
+# Climate suitability parameters
+coldstress_threshold <- 0
+coldstress_units_max1 <- 0
+coldstress_units_max2 <- 0
+heatstress_threshold <- 0
+heatstress_units_max1 <- 0
+heatstress_units_max2 <- 0
+# NOTE: missing climate stress configuration in DB.
+
+# OW stage emergence parameters (DDRP v2/v3 only)
+distro_mean <- 140
+distro_var <- 340
+xdist1 <- 90
+xdist2 <- 190
+distro_shape <- "normal"
+# END

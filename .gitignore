@@ -1,9 +1,6 @@
 # VS 
 .vs/
 
-# Publish files
-*.pubxml
-
 # Excel files
 *.xls
 *.xlsx
@@ -21,6 +18,9 @@ bin/
 obj/
 [Bb]uild/
 [Ll]og/
+
+# Publish profiles
+*.pubxml
 
 # NuGet
 *.nupkg
@@ -41,6 +41,8 @@ Thumbs.db
 *.tmp
 *.temp
 ~$*
+*.jfm
+*.dbmdl
 
 # Rider
 .idea/
@@ -57,9 +59,33 @@ TestResults/
 __pycache__/
 *.pyc
 
-# Dotnet script temp
-*.dbmdl
-
 # Ignore temp DDRP output and data (optional, comment out if you want to keep these in git)
 # /POC/Output/
 # /POC/Data/
+
+# Claude Code personal settings and local tool caches
+.claude/settings.local.json
+.pubmed-search/
+
+# Internal compliance documents and dated reviews: SVN only, never published to Git
+Docs/Compliance/
+Review/
+
+# Internal notes and meeting recaps: SVN only, never published to Git
+recaps/
+
+# Upstream ddrp_v3 sources, parameter files and third-party documents: SVN only
+/BackwardCompatibility/DdrpV3/
+/BackwardCompatibility/SppParams/ddrp_v3/
+/DDRP.UnitTests/Reference/RParityUpstream/
+
+# Unpublished calibration work: SVN only until the project owner decides otherwise
+*Halyomorpha*
+*BrownMarmoratedStinkBug*
+/BackwardCompatibility/RParity/PARITY_REPORT.md
+/BackwardCompatibility/RParity/report/results/
+/.agents/rules/ddrp-domain.md
+/.agents/rules/r-parity.md
+
+# Locally installed user-level skill
+/.claude/skills/oss-compliance-audit/

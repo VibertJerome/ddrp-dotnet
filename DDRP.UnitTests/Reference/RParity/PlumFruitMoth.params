@@ -1,0 +1,57 @@
+# Params and values for
+# Plum fruit moth, Grapholita funebrana - in Degs Celsius (C)
+# Exported from PMFL database on 2026-02-09 for DDRP v3
+fullname <- "Plum fruit moth"
+# Hosts derived from Taxonomy -> HostPlant (English names)
+pestof <- "european plum"
+stgorder <- c("OA", "E", "L", "P", "A")
+owstage <- "OA"
+eggLDT <- 10
+eggUDT <- 30
+larvaeLDT <- 10
+larvaeUDT <- 30
+pupaeLDT <- 10
+pupaeUDT <- 30
+adultLDT <- 10
+adultUDT <- 30
+eggDD <- 75
+larvaeDD <- 175
+pupDD <- 146
+adultDD <- 277
+# AdultPreOvipositionDD = 35
+OWadultDD <- 150
+
+calctype <- "singleSine"
+
+# Pest Event Maps (PEMs) must be turned on for these to get used.
+# Event DD are counted from the start of the stage; OWEventP is a fraction of the overwintering stage.
+# ddrp_v3 takes one event per stage: the end-of-stage event is exported (DDRP also dates the mid-stage events
+# 37.5 / 87.5 / 73 DD, and "First male catch in traps" at OWEventP 0.2 = 30 DD).
+# PEMnumgens is not stored in DDRP (the engine dates every generation reached).
+PEMnumgens <- 3
+eggEventDD <- 75
+eggEventLabel <- "100 % hatch → larval entry"
+larvaeEventDD <- 175
+larvaeEventLabel <- "100 % larval → pupal transition"
+pupaeEventDD <- 146
+pupaeEventLabel <- "100 % pupal → adult emergence"
+adultEventDD <- 35
+adultEventLabel <- "First eggs (end of pre-oviposition)"
+OWEventP <- 1
+OWEventLabel <- "50 % adult emergence"
+
+# Climate suitability parameters
+coldstress_threshold <- -10
+coldstress_units_max1 <- -300
+coldstress_units_max2 <- -400
+heatstress_threshold <- 30
+heatstress_units_max1 <- 200
+heatstress_units_max2 <- 300
+
+# OW stage emergence parameters (DDRP v2/v3 only)
+distro_mean <- 150
+distro_var <- 3600
+xdist1 <- 80
+xdist2 <- 280
+distro_shape <- "normal"
+# END

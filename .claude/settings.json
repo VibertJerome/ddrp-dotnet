@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(svn status:*)",
+      "Bash(svn info:*)",
+      "Bash(svn log:*)",
+      "Bash(svn diff:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet test:*)",
+      "PowerShell(svn status:*)",
+      "PowerShell(svn info:*)",
+      "PowerShell(svn log:*)",
+      "PowerShell(svn diff:*)",
+      "PowerShell(git status:*)",
+      "PowerShell(git log:*)",
+      "PowerShell(git diff:*)",
+      "PowerShell(dotnet build:*)",
+      "PowerShell(dotnet test:*)"
+    ],
+    "ask": [
+      "Bash(svn commit:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "PowerShell(svn commit:*)",
+      "PowerShell(git commit:*)",
+      "PowerShell(git push:*)"
+    ]
+  }
+}

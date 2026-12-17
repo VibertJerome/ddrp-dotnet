@@ -289,7 +289,7 @@ All third-party dependencies use permissive licenses (MIT, BSD-3-Clause) that ar
 
 ## Further Information
 
-For more details about the DDRP model and analyses, see [model_analyses](../model_analyses/) directory.
+For more details about the DDRP model and analyses, see [Docs/ModelAnalyses](../Docs/ModelAnalyses) directory.
 
 ## Contact
 
