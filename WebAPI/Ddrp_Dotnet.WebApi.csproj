@@ -1,9 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Configurations>Debug;Release;Development;Staging;Production</Configurations>
   </PropertyGroup>
 
   <ItemGroup>
@@ -13,5 +14,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Database\EF\Ddrp_Dotnet.Ef.csproj" />
+    <ProjectReference Include="..\DDRPEngine\Ddrp_Dotnet.Engine.csproj" />
   </ItemGroup>
 </Project>

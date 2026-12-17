@@ -1,0 +1,10 @@
+﻿@Ddrp_Dotnet.WebApi_HostAddress = https://localhost:54615
+
+POST {{Ddrp_Dotnet.WebApi_HostAddress}}/api/simulations/run
+Content-Type: application/json
+
+{
+  //DdrpSimulationInput
+}
+
+###

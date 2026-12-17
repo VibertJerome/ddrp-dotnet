@@ -47,7 +47,6 @@ void Main(string[] arguments)
 	//   . Generation map with color ranges
 	//   . Stage map with color ranges
 
-
 	// Configuration
 	// Parse command-line argument for country (default: fr)
 	var countryArg = arguments.Length > 0 ? arguments[0] : "fr";
