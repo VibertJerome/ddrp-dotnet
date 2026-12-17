@@ -1,0 +1,58 @@
+# Params and values for
+# European earwig, Forficula auricularia - in Degs Celsius (C)
+# Exported from PMFL database on 2026-02-09 for DDRP v3
+fullname <- "European earwig"
+# Hosts derived from Taxonomy -> HostPlant (English names)
+pestof <- "apple tree, common walnut, peach & nectarine"
+stgorder <- c("OA", "E", "L", "P", "A")
+owstage <- "OA"
+eggLDT <- 6
+eggUDT <- 30
+larvaeLDT <- 6
+larvaeUDT <- 30
+pupaeLDT <- 6
+pupaeUDT <- 30
+adultLDT <- 6
+adultUDT <- 30
+# Stage durations recalibrated on 2026-12-07 on Helsen et al. (1998), degree-days above 6 C from 1 January:
+# 50 % fourth instars at 617 DD, 50 % adults at 880 DD = 25 (OW stage) + 166 (eggs) + 689 (nymphs).
+# adultDD is DDRP AdultOvipositionPeakDD; it is not reached (obligate diapause: the adults of the year overwinter).
+eggDD <- 166
+larvaeDD <- 689
+pupDD <- 0
+adultDD <- 220
+OWadultDD <- 25
+obligate_diapause <- 1
+
+calctype <- "singleSine"
+# Pest events of DDRP configuration 22: DD since the start of the stage; OWEventP is a fraction (0-1) of the
+# OW stage of each cohort. "adult emergence" is carried by the zero-duration pupal stage (0 DD): ddrp_v3 ignores
+# events at 0 DD, DDRP dates it. The adult stage has no event: adultEventDD is a placeholder, required by ddrp_v3
+# to turn the Pest Event Maps on.
+PEMnumgens <- 1
+eggEventDD <- 166
+eggEventLabel <- "Egg hatch"
+larvaeEventDD <- 426
+larvaeEventLabel <- "N4 (canopy peak)"
+pupaeEventDD <- 0
+pupaeEventLabel <- "adult emergence"
+adultEventDD <- 0
+adultEventLabel <- "not used (no adult event)"
+OWEventP <- 1
+OWEventLabel <- "Start of egg development"
+
+# Climate suitability parameters
+coldstress_threshold <- 2
+coldstress_units_max1 <- 300
+coldstress_units_max2 <- 515
+heatstress_threshold <- 37
+heatstress_units_max1 <- 600
+heatstress_units_max2 <- 950
+
+# OW stage emergence parameters (DDRP v2/v3 only)
+distro_mean <- 25
+distro_var <- 200
+xdist1 <- 1
+xdist2 <- 60
+distro_shape <- "normal"
+# END

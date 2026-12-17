@@ -1,0 +1,56 @@
+# Params and values for
+# Rosy apple aphid, Dysaphis plantaginea - in Degs Celsius (C)
+# Exported from PMFL database on 2026-02-09 for DDRP v3
+fullname <- "Rosy apple aphid"
+# Hosts derived from Taxonomy -> HostPlant (English names)
+pestof <- "apple tree"
+stgorder <- c("OE", "L", "A")
+owstage <- "OE"
+eggLDT <- 4.5
+eggUDT <- 30
+larvaeLDT <- 4.5
+larvaeUDT <- 30
+pupaeLDT <- 4.5
+pupaeUDT <- 30
+adultLDT <- 4.5
+adultUDT <- 30
+eggDD <- 133.2
+larvaeDD <- 126.1
+adultDD <- 429.4
+# AdultPreOvipositionDD = 15
+OWeggDD <- 143
+
+calctype <- "singleSine"
+# Pest events (DDRP configuration 19): DD since the start of the stage; OWEventP is a fraction (0-1) of the
+# OW stage of each cohort. ddrp_v3 keeps one event per stage: the median of hatch (end of the OW egg stage) is
+# exported; "Onset of hatch (7%)" (OWEventP 0.874125874125874 = 125 / 143 DD) is not.
+# The stage order has no egg or pupae stage: eggEventDD and pupaeEventDD are placeholders, required by ddrp_v3 to
+# turn the Pest Event Maps on. PEMnumgens is not stored in DDRP (the engine dates every generation reached).
+PEMnumgens <- 4
+eggEventDD <- 0
+eggEventLabel <- "not used (no egg stage)"
+larvaeEventDD <- 126.1
+larvaeEventLabel <- "Adults (end of nymphal development)"
+pupaeEventDD <- 0
+pupaeEventLabel <- "not used (no pupae stage)"
+adultEventDD <- 15
+adultEventLabel <- "First larviposition"
+OWEventP <- 1
+OWEventLabel <- "Median of hatch (50%)"
+
+# Climate suitability parameters
+coldstress_threshold <- 0
+coldstress_units_max1 <- 0
+coldstress_units_max2 <- 0
+heatstress_threshold <- 0
+heatstress_units_max1 <- 0
+heatstress_units_max2 <- 0
+# NOTE: missing climate stress configuration in DB.
+
+# OW stage emergence parameters (DDRP v2/v3 only)
+distro_mean <- 143
+distro_var <- 149
+xdist1 <- 115
+xdist2 <- 170
+distro_shape <- "normal"
+# END

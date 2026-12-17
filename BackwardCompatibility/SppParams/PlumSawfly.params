@@ -1,0 +1,62 @@
+# Params and values for
+# Plum sawfly, Hoplocampa flava - in Degs Celsius (C)
+# Exported from PMFL database on 2026-02-09 for DDRP v3
+fullname <- "Plum sawfly"
+# Hosts derived from Taxonomy -> HostPlant (English names)
+pestof <- "european plum"
+stgorder <- c("OL", "P", "A", "E", "L")
+owstage <- "OL"
+eggLDT <- 4
+eggUDT <- 30
+larvaeLDT <- 4
+larvaeUDT <- 30
+pupaeLDT <- 4
+pupaeUDT <- 30
+adultLDT <- 4
+adultUDT <- 30
+# Spring emergence recalibrated on 2026-12-07 on Njezic (2017): first adults at 200 DD (SD 14) above 4 C from
+# 1 January, air temperature at 2 m. The overwintering stage carries the whole post-diapause development, so the
+# pupal stage lasts 0 DD. Univoltine species: obligate diapause.
+eggDD <- 80
+larvaeDD <- 390
+pupDD <- 0
+adultDD <- 50
+# adultDD is DDRP AdultOvipositionPeakDD (DDRP AdultDD = 110, AdultPreOvipositionDD = 20)
+OWlarvaeDD <- 200
+obligate_diapause <- 1
+
+calctype <- "singleSine"
+
+# Pest events (DDRP configuration 29): DD since the start of the stage; OWEventP is a fraction (0-1) of the
+# OW stage of each cohort. ddrp_v3 takes one event per stage: the OW event exported is "First adult emergence"
+# (fraction 1) and the adult event is the end of pre-oviposition; DDRP also dates "Trap placement" (OW stage,
+# fraction 0.86) and "Peak oviposition" (adult, 50 DD). The egg and pupal stages have no event: eggEventDD and
+# pupaeEventDD are placeholders, required by ddrp_v3 to turn the Pest Event Maps on.
+PEMnumgens <- 1
+eggEventDD <- 0
+eggEventLabel <- "not used (no egg event)"
+larvaeEventDD <- 390
+larvaeEventLabel <- "Larval fruit exit"
+pupaeEventDD <- 0
+pupaeEventLabel <- "not used (no pupal event)"
+adultEventDD <- 20
+adultEventLabel <- "Start oviposition"
+OWEventP <- 1
+OWEventLabel <- "First adult emergence"
+
+# Climate suitability parameters
+coldstress_threshold <- 0
+coldstress_units_max1 <- 0
+coldstress_units_max2 <- 0
+heatstress_threshold <- 0
+heatstress_units_max1 <- 0
+heatstress_units_max2 <- 0
+# NOTE: missing climate stress configuration in DB.
+
+# OW stage emergence parameters (DDRP v2/v3 only)
+distro_mean <- 200
+distro_var <- 196
+xdist1 <- 170
+xdist2 <- 230
+distro_shape <- "lognormal"
+# END

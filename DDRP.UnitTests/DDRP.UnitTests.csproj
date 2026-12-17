@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Exe</OutputType>
+    <EnableMicrosoftTestingExtensions>true</EnableMicrosoftTestingExtensions>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <MicrosoftTestingExtensionsCodeCoverageOutputFormat>cobertura</MicrosoftTestingExtensionsCodeCoverageOutputFormat>
+    <Configurations>Debug;Release;Development;Staging;Production</Configurations>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TUnit" />
+    <PackageReference Include="TUnit.Assertions" />
+    <PackageReference Include="TUnit.Engine" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DDRP.WebApi\DDRP.WebApi.csproj" />
+    <ProjectReference Include="..\DDRP.Engine\DDRP.Engine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Golden outputs of R ddrp_v3 (see BackwardCompatibility/RParity/README.md) -->
+    <None Include="Reference\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="TUnit.Assertions.Extensions" />
+    <Using Include="TUnit.Core" />
+  </ItemGroup>
+</Project>

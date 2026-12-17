@@ -1,0 +1,58 @@
+# Params and values for
+# Green citrus aphid, Aphis spiraecola - in Degs Celsius (C)
+# Exported from PMFL database on 2026-02-09 for DDRP v3
+fullname <- "Green citrus aphid"
+# Hosts derived from Taxonomy -> HostPlant (English names)
+pestof <- "apple tree, citrus trees, european plum, melon, pear tree, photinia, spiraea"
+stgorder <- c("OA", "L", "A")
+owstage <- "OA"
+eggLDT <- 7.2
+eggUDT <- 35
+larvaeLDT <- 7.2
+larvaeUDT <- 35
+pupaeLDT <- 7.2
+pupaeUDT <- 35
+adultLDT <- 7.2
+adultUDT <- 35
+# Stage durations recalibrated on 2026-12-07 from the raw tables of the model analysis (degree-days above 7.2 C):
+# larvae 107.5 (Satar and Uygun 2008; Komazaki 1982, linear range), adult 64 (mean generation time minus nymphal
+# development: birth of the next generation; the former 270 was the adult longevity).
+eggDD <- 0
+larvaeDD <- 107.5
+pupDD <- 0
+adultDD <- 64
+OWadultDD <- 107.5
+
+calctype <- "singleSine"
+# Pest events (DDRP configuration 20): DD since the start of the stage; OWEventP is a fraction (0-1) of the
+# OW stage of each cohort. The species has one event per stage: all are exported.
+# The stage order has no egg or pupae stage: eggEventDD and pupaeEventDD are placeholders, required by ddrp_v3 to
+# turn the Pest Event Maps on. PEMnumgens is not stored in DDRP (the engine dates every generation reached).
+PEMnumgens <- 4
+eggEventDD <- 0
+eggEventLabel <- "not used (no egg stage)"
+larvaeEventDD <- 107.5
+larvaeEventLabel <- "New adults (end of nymphal development)"
+pupaeEventDD <- 0
+pupaeEventLabel <- "not used (no pupae stage)"
+adultEventDD <- 8
+adultEventLabel <- "First larviposition"
+OWEventP <- 1
+OWEventLabel <- "First new adults in spring"
+
+# Climate suitability parameters
+coldstress_threshold <- 0
+coldstress_units_max1 <- 0
+coldstress_units_max2 <- 0
+heatstress_threshold <- 0
+heatstress_units_max1 <- 0
+heatstress_units_max2 <- 0
+# NOTE: missing climate stress configuration in DB.
+
+# OW stage emergence parameters (DDRP v2/v3 only)
+distro_mean <- 107.5
+distro_var <- 80
+xdist1 <- 80
+xdist2 <- 140
+distro_shape <- "normal"
+# END

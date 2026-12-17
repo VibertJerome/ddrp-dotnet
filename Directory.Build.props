@@ -1,0 +1,6 @@
+<Project>
+	<PropertyGroup>
+		<!-- Common release version of PMFL, DDRP and WeatherAPI; set with the ctifl-site-deployment skill (Set-ReleaseVersion.ps1). -->
+		<Version>2.3.1</Version>
+	</PropertyGroup>
+</Project>

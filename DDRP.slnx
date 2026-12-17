@@ -1,0 +1,19 @@
+<Solution>
+    <Configurations>
+        <BuildType Name="Debug" />
+        <BuildType Name="Development" />
+        <BuildType Name="Production" />
+        <BuildType Name="Release" />
+        <BuildType Name="Staging" />
+    </Configurations>
+    <Folder Name="/Other/">
+        <File Path="AGENTS.md" />
+        <File Path="Directory.Packages.props" />
+    </Folder>
+    <Project Path="DDRP.EF\DDRP.EF.csproj" />
+    <Project Path="DDRP.Engine\DDRP.Engine.csproj" />
+    <Project Path="DDRP.UnitTests\DDRP.UnitTests.csproj" />
+    <Project Path="DDRP.WebApi\DDRP.WebApi.csproj">
+        <BuildType Solution="Production|*" Project="Development" />
+    </Project>
+</Solution>
